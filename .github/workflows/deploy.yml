@@ -1,0 +1,31 @@
+name: Deploy static site
+
+# why: run whenever site content OR this workflow changes on main
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy.yml'
+
+# why: the job only reads your repo — no write permissions needed
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest        # why: a free Linux runner; the az CLI is pre-installed on it
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4            # why: copies your repo onto the runner
+
+      - name: Upload site to the $web container
+        env:
+          AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}   # why: pull the secret into an env var
+        run: |
+          az storage blob upload-batch \
+            --account-name <FILL: davisand> \
+            --account-key "$AZURE_STORAGE_KEY" \
+            --destination '$web' \
+            --source site \
+            --overwrite
