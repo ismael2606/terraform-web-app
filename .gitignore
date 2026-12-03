@@ -1,6 +1,5 @@
-.terraform/        # why: downloaded provider binaries — huge, regenerable
-*.tfstate          # why: state can contain secrets — NEVER commit it
+.terraform/        
+*.tfstate          
 *.tfstate.*
-*.tfvars           # why: often holds variable values you don't want public
+*.tfvars           
 crash.log
-# Do NOT ignore .terraform.lock.hcl — you WANT to commit that (locks provider versions)
