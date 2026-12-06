@@ -29,3 +29,14 @@ jobs:
             --destination '$web' \
             --source site \
             --overwrite
+
+      - name: Smoke test — verify the live site responds
+        run: |
+          url="https://davisand.z14.web.core.windows.net"
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$url")   # why: grab ONLY the HTTP status code
+          echo "Live site returned HTTP $code"
+          if [ "$code" != "200" ]; then                          # why: anything but 200 = broken deploy
+            echo "::error::Site did not return 200 — failing the run."
+            exit 1                                                # why: non-zero exit marks the whole run RED
+          fi
+                    curl -s "$url" | grep -q "Deployed with Terraform" || { echo "::error::expected content missing"; exit 1; }
