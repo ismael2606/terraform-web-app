@@ -1,14 +1,179 @@
 <!DOCTYPE html>
-<html>
-  <head><title>My Terraform Site</title></head>
-  <body>
-    <h1>Deployed with Terraform</h1>
-    <h2>Hello world!!!</h2>
-    <p>This page is served from Azure Storage static website hosting.</p>
-    <p>Enjoy your stay!</p>
-    <ul>
-      <li>About</li>
-      <li>Contact</li>
-    </ul>
-  </body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- FILL: update the title + description with your real name -->
+<title>Ismael S. — Cloud &amp; Security</title>
+<meta name="description" content="IT professional moving into cloud and security engineering. Terraform, Azure, CI/CD, detection engineering.">
+<meta name="theme-color" content="#0a0e14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <!-- FILL: your handle -->
+    <span class="brand"><b>ismael</b>@portfolio<span class="p">:</span>~<span class="p">$</span></span>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#certs">certs</a>
+      <a href="#projects">projects</a>
+      <a href="#resume">resume</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="term">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">~/portfolio</span>
+      </div>
+      <div class="term-body">
+        <div class="cmd"><span class="u">visitor@portfolio</span><span class="p">:</span>~<span class="p">$</span>
+          <span class="c" id="typed"></span><span class="cursor" id="cursor" aria-hidden="true"></span>
+        </div>
+        <div id="hero-out" hidden>
+          <!-- FILL: your name on the H1 -->
+          <h1>Ismael S.<br><span class="role">Cloud &amp; Security</span></h1>
+          <p class="hero-sub">IT operations professional moving into cloud and security engineering. I build and automate secure infrastructure — and document how it works.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <p class="sec-cmd"><span class="u">visitor@portfolio</span><span class="p">:</span>~<span class="p">$</span> <span class="c">cat about.md</span></p>
+    <h2 class="sr-only">About</h2>
+    <div class="prose">
+      <!-- FILL: make this yours — this is a solid starting draft -->
+      <p>I spent ~4 years in enterprise IT operations (including Google Technical Operations and AiCure), and I'm now focused on cloud and security engineering. I like the part of the job where something breaks, you trace it to the real cause, and you fix it so it can't happen the same way again.</p>
+      <p class="muted">Recently I've been building hands-on projects with Terraform, Azure, GitHub Actions, and Microsoft Sentinel — provisioning infrastructure as code, automating deployments, and writing detections. Everything below is something I built and can walk through end to end.</p>
+    </div>
+  </section>
+
+  <!-- ================= CERTS ================= -->
+  <section id="certs">
+    <p class="sec-cmd"><span class="u">visitor@portfolio</span><span class="p">:</span>~<span class="p">$</span> <span class="c">ls ~/certifications</span></p>
+    <h2 class="sr-only">Certifications</h2>
+    <div class="certs">
+      <div class="cert"><b>CompTIA A+</b><span>IT fundamentals</span></div>
+      <div class="cert"><b>CompTIA Network+</b><span>networking fundamentals</span></div>
+      <div class="cert"><b>CompTIA Security+</b><span>security fundamentals</span></div>
+      <div class="cert"><b>Microsoft AZ-104</b><span>Azure Administrator Associate</span></div>
+      <div class="cert"><b>Red Hat RHCSA</b><span>Linux system administration</span></div>
+      <div class="cert"><b>Google IT Support</b><span>professional certificate</span></div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <p class="sec-cmd"><span class="u">visitor@portfolio</span><span class="p">:</span>~<span class="p">$</span> <span class="c">ls ~/projects</span></p>
+    <h2 class="sr-only">Projects</h2>
+    <div class="projects">
+
+      <article class="card">
+        <h3>terraform-web-app</h3>
+        <p>This very site. Azure static-website hosting provisioned with Terraform, auto-deployed by a GitHub Actions pipeline on every push, with a smoke test that fails the deploy if the live site doesn't return HTTP 200.</p>
+        <div class="stack"><span class="chip">Terraform</span><span class="chip">Azure</span><span class="chip">GitHub Actions</span><span class="chip">CI/CD</span></div>
+        <!-- FILL: confirm this repo URL -->
+        <div class="card-links"><a href="https://github.com/ismael2606/terraform-web-app">repo →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>entra-sentinel-detection-lab</h3>
+        <p>A cloud detection-engineering lab: Entra ID + Microsoft Sentinel with custom KQL analytic rules for a password-spray and an illicit-consent-grant attack, each mapped to MITRE ATT&amp;CK and validated with reproduced attacks.</p>
+        <div class="stack"><span class="chip">Microsoft Sentinel</span><span class="chip">KQL</span><span class="chip">Entra ID</span><span class="chip">MITRE ATT&amp;CK</span></div>
+        <!-- FILL: your Sentinel lab repo URL -->
+        <div class="card-links"><a href="#">repo →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Wazuh-SIEM-SOC-Monitoring</h3>
+        <p>A self-hosted SIEM lab: Wazuh running in Docker ingesting logs from an agent on an Ubuntu endpoint. Ran an SSH brute-force attack from Kali (Hydra + rockyou) and confirmed Wazuh detected it — mapped to MITRE ATT&amp;CK T1110.001.</p>
+        <div class="stack"><span class="chip">Wazuh</span><span class="chip">Docker</span><span class="chip">Kali Linux</span><span class="chip">MITRE ATT&amp;CK</span></div>
+        <div class="card-links"><a href="https://github.com/ismael2606/Wazuh-SIEM-SOC-Monitoring">repo →</a></div>
+      </article>
+
+      <!-- Add more <article class="card"> blocks here as you build projects -->
+
+    </div>
+  </section>
+
+  <!-- ================= RESUME ================= -->
+  <section id="resume">
+    <p class="sec-cmd"><span class="u">visitor@portfolio</span><span class="p">:</span>~<span class="p">$</span> <span class="c">cat resume.pdf</span></p>
+    <h2 class="sr-only">Resume</h2>
+    <div class="prose">
+      <p class="muted">Full history, skills, and project detail in one page.</p>
+    </div>
+    <!-- FILL: put a REDACTED resume.pdf (no home address / personal phone) in site/ -->
+    <p style="margin-top:6px"><a class="btn" href="resume.pdf" download>↓ Download resume (PDF)</a></p>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <p class="sec-cmd"><span class="u">visitor@portfolio</span><span class="p">:</span>~<span class="p">$</span> <span class="c">./contact.sh</span></p>
+    <h2 class="sr-only">Contact</h2>
+    <div class="contact-links">
+      <!-- FILL: all three links -->
+      <a class="cl" href="mailto:you@example.com"><span class="k">email</span><span class="v">you@example.com</span></a>
+      <a class="cl" href="https://linkedin.com/in/your-handle"><span class="k">linkedin</span><span class="v">/in/your-handle</span></a>
+      <a class="cl" href="https://github.com/ismael2606"><span class="k">github</span><span class="v">/ismael2606</span></a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="foot">
+      <span class="ok">#</span> served from Azure Storage static website<br>
+      <span class="ok">#</span> infrastructure provisioned with Terraform<br>
+      <span class="ok">#</span> deployed via GitHub Actions on every push<br>
+      <!-- FILL: year / name -->
+      <span class="ok">$</span> © 2026 Ismael S.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // One orchestrated motion moment: type the command, then reveal the output.
+  (function(){
+    var typed = document.getElementById('typed');
+    var out = document.getElementById('hero-out');
+    var cursor = document.getElementById('cursor');
+    var cmd = 'whoami';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function reveal(){ out.hidden = false; }
+
+    if(reduce){ typed.textContent = cmd; reveal(); return; }
+
+    var i = 0;
+    (function tick(){
+      if(i <= cmd.length){
+        typed.textContent = cmd.slice(0,i);
+        i++;
+        setTimeout(tick, 90);
+      } else {
+        setTimeout(function(){
+          reveal();
+          if(cursor) cursor.remove(); // cursor moves "into" the output; drop it on the prompt line
+        }, 350);
+      }
+    })();
+  })();
+</script>
+
+</body>
 </html>
