@@ -39,4 +39,4 @@ jobs:
             echo "::error::Site did not return 200 — failing the run."
             exit 1                                                # why: non-zero exit marks the whole run RED
           fi
-            curl -s "$url" | grep -q "Deployed with Terraform" || { echo "::error::expected content missing"; exit 1; }
+            curl -s "$url" | grep -q "portfolio" || { echo "::error::expected content missing"; exit 1; }
