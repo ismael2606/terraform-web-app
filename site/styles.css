@@ -8,8 +8,8 @@
   --accent:#3ddc97;      /* phosphor mint — primary accent */
   --accent-soft:rgba(61,220,151,.12);
   --amber:#f0b429;       /* used ONLY for the prompt glyph + cursor */
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:'Google Sans Code', system-ui, -apple-system, sans-serif;
   --maxw:940px;
 }
 
