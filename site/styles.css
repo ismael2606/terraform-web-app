@@ -152,7 +152,8 @@ h2{font-size:1.4rem;font-weight:600;letter-spacing:-.01em;margin:0 0 10px}
 }
 .cl:hover{border-color:rgba(61,220,151,.45);text-decoration:none}
 .cl .k{color:var(--amber)}
-.cl .v{color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl.wide{grid-column:1 / -1}   /* email card spans the whole row */
+.cl .v{color:var(--accent);white-space:nowrap}
 
 /* footer */
 footer{border-top:1px solid var(--border);margin-top:40px;padding:28px 0 48px}
